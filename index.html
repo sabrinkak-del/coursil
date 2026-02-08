@@ -4,115 +4,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COURSIL - ללמוד AI ברמה אחרת</title>
+  <title>פיצה נאפולי - הפיצרייה הכי טובה בעיר</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Assistant:wght@300;400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Secular+One&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="src/style.css">
 </head>
 
 <body>
-  <div class="scroll-progress"></div>
   <div id="app">
+    <!-- Navigation -->
     <nav class="navbar">
       <div class="container">
-        <div class="logo">COURS<span>IL</span></div>
+        <div class="logo">פיצה <span>נאפולי</span> 🍕</div>
         <ul class="nav-links">
-          <li><a href="#courses">קורסים</a></li>
+          <li><a href="#menu">תפריט</a></li>
           <li><a href="#about">אודות</a></li>
+          <li><a href="#specials">מבצעים</a></li>
           <li><a href="#contact">צור קשר</a></li>
         </ul>
-        <div class="auth-buttons">
-          <button id="loginBtn" class="btn btn-outline">כניסה</button>
-          <button id="signupBtn" class="btn btn-primary">הרשמה</button>
-        </div>
+        <a href="#order" class="btn btn-primary btn-order">הזמן עכשיו</a>
+        <button class="mobile-toggle" aria-label="תפריט">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
 
+    <!-- Hero Section -->
     <header class="hero">
-      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
       <div class="container hero-content">
-        <h1>שלוט בעתיד עם <span class="glow-text">בינה מלאכותית</span></h1>
-        <p>הצטרפו לקהילת הלמידה המובילה בישראל ל-AI. מהיסודות ועד לכלים המתקדמים ביותר.</p>
+        <h1>פיצה אמיתית<br><span class="highlight">מהלב של נאפולי</span></h1>
+        <p class="hero-subtitle">בצק טרי, רטבים ביתיים ומוצרלה איכותית - כל יום מחדש</p>
         <div class="hero-actions">
-          <a href="#courses" class="btn btn-primary btn-lg">התחל ללמוד עכשיו</a>
-          <a href="#courses" class="btn btn-outline btn-lg">צפה בסילבוס</a>
+          <a href="#menu" class="btn btn-primary btn-lg">צפה בתפריט</a>
+          <a href="#order" class="btn btn-outline btn-lg">הזמן משלוח</a>
         </div>
-      </div>
-      <div class="hero-visual">
-        <div class="glow-circle"></div>
+        <div class="hero-badge">
+          <div class="badge-inner">
+            <span class="badge-text">משלוח</span>
+            <span class="badge-highlight">חינם!</span>
+            <span class="badge-text">מעל ₪80</span>
+          </div>
+        </div>
       </div>
     </header>
 
-    <section id="courses" class="courses">
+    <!-- Features Strip -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🔥</span>
+          <div>
+            <h4>תנור אש אמיתי</h4>
+            <p>אפייה ב-450°C</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌿</span>
+          <div>
+            <h4>חומרי גלם טריים</h4>
+            <p>רכישה יומית מהשוק</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🚗</span>
+          <div>
+            <h4>משלוח מהיר</h4>
+            <p>עד 40 דקות</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⭐</span>
+          <div>
+            <h4>4.9 כוכבים</h4>
+            <p>מעל 2,000 ביקורות</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
       <div class="container">
-        <h2 class="section-title">הקורסים שלנו</h2>
-        <div class="course-grid">
-          <div class="course-card">
-            <div class="card-img"
-              style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800')">
-            </div>
+        <h2 class="section-title">התפריט שלנו</h2>
+        <p class="section-subtitle">כל הפיצות מוכנות מבצק טרי שנילוש באותו יום</p>
+
+        <!-- Menu Filter -->
+        <div class="menu-filter">
+          <button class="filter-btn active" data-filter="all">הכל</button>
+          <button class="filter-btn" data-filter="classic">קלאסיות</button>
+          <button class="filter-btn" data-filter="special">מיוחדות</button>
+          <button class="filter-btn" data-filter="vegan">טבעוני</button>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Classic Pizzas -->
+          <div class="menu-card" data-category="classic">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&q=80&w=600') center/cover"></div>
             <div class="card-body">
-              <h3>Prompt Engineering</h3>
-              <p>למד איך לדבר עם מודלי שפה ולקבל תוצאות מדהימות ולהפיק את המקסימום מ-ChatGPT.</p>
-              <button class="btn btn-sm btn-primary">לפרטים נוספים</button>
+              <div class="card-header">
+                <h3>מרגריטה</h3>
+                <span class="price">₪42</span>
+              </div>
+              <p>רוטב עגבניות ביתי, מוצרלה טרייה, בזיליקום ושמן זית</p>
+              <div class="card-tags">
+                <span class="tag">קלאסית</span>
+                <span class="tag">צמחוני</span>
+              </div>
             </div>
           </div>
-          <div class="course-card">
-            <div class="card-img"
-              style="background-image: url('https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&q=80&w=800')">
-            </div>
+
+          <div class="menu-card" data-category="classic">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&q=80&w=600') center/cover"></div>
             <div class="card-body">
-              <h3>Mastering LLMs</h3>
-              <p>העמקה לעולם ה-ChatGPT, Claude ו-Gemini ברמה מקצועית ובניית אפליקציות.</p>
-              <button class="btn btn-sm btn-primary">לפרטים נוספים</button>
+              <div class="card-header">
+                <h3>פפרוני</h3>
+                <span class="price">₪52</span>
+              </div>
+              <p>רוטב עגבניות, מוצרלה, נקניקיות פפרוני ופלפל חריף</p>
+              <div class="card-tags">
+                <span class="tag">קלאסית</span>
+                <span class="tag">חריף</span>
+              </div>
             </div>
           </div>
-          <div class="course-card">
-            <div class="card-img"
-              style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800')">
-            </div>
+
+          <div class="menu-card" data-category="classic">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=600') center/cover"></div>
             <div class="card-body">
-              <h3>AI Art & Design</h3>
-              <p>יצירת אמנות ועיצוב באמצעות Midjourney ו-Stable Diffusion בצורה מקצועית.</p>
-              <button class="btn btn-sm btn-primary">לפרטים נוספים</button>
+              <div class="card-header">
+                <h3>ארבע גבינות</h3>
+                <span class="price">₪56</span>
+              </div>
+              <p>מוצרלה, גורגונזולה, פרמזן וגבינת עזים על בסיס שמנת</p>
+              <div class="card-tags">
+                <span class="tag">קלאסית</span>
+                <span class="tag">צמחוני</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Pizzas -->
+          <div class="menu-card" data-category="special">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=600') center/cover"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>פיצה השף</h3>
+                <span class="price">₪64</span>
+              </div>
+              <p>קרם כמהין, פטריות יער, ריקוטה, רוקט ושבבי פרמזן</p>
+              <div class="card-tags">
+                <span class="tag">מיוחדת</span>
+                <span class="tag best">הכי נמכרת</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="special">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&q=80&w=600') center/cover"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>BBQ עוף</h3>
+                <span class="price">₪58</span>
+              </div>
+              <p>רוטב BBQ מעושן, חזה עוף צלוי, בצל סגול, תירס ומוצרלה</p>
+              <div class="card-tags">
+                <span class="tag">מיוחדת</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="special">
+            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c22, #f39c1222), url('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&q=80&w=600') center/cover"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>ים תיכונית</h3>
+                <span class="price">₪60</span>
+              </div>
+              <p>פסטו ביתי, עגבניות מיובשות, זיתי קלמטה, פטה ובצל מקורמל</p>
+              <div class="card-tags">
+                <span class="tag">מיוחדת</span>
+                <span class="tag">צמחוני</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vegan Pizzas -->
+          <div class="menu-card" data-category="vegan">
+            <div class="card-img" style="background: linear-gradient(135deg, #27ae6022, #2ecc7122), url('https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&q=80&w=600') center/cover"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>ירוקה טבעונית</h3>
+                <span class="price">₪54</span>
+              </div>
+              <p>גבינה טבעונית, פטריות, זוקיני, פלפלים צלויים ותרד</p>
+              <div class="card-tags">
+                <span class="tag vegan">טבעוני</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="vegan">
+            <div class="card-img" style="background: linear-gradient(135deg, #27ae6022, #2ecc7122), url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=600') center/cover"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>מרגריטה טבעונית</h3>
+                <span class="price">₪48</span>
+              </div>
+              <p>רוטב עגבניות ביתי, מוצרלה טבעונית, בזיליקום ושמן זית</p>
+              <div class="card-tags">
+                <span class="tag vegan">טבעוני</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Specials Section -->
+    <section id="specials" class="specials-section">
+      <div class="container">
+        <h2 class="section-title">מבצעים חמים</h2>
+        <div class="specials-grid">
+          <div class="special-card">
+            <div class="special-badge">🔥 הכי פופולרי</div>
+            <h3>ארוחת זוגית</h3>
+            <p>2 פיצות לבחירה + צ'יפס + שתייה</p>
+            <div class="special-price">
+              <span class="old-price">₪140</span>
+              <span class="new-price">₪99</span>
+            </div>
+          </div>
+          <div class="special-card">
+            <div class="special-badge">👨‍👩‍👧‍👦 למשפחה</div>
+            <h3>ארוחת משפחה</h3>
+            <p>3 פיצות XL + סלט + לחם שום + 1.5L שתייה</p>
+            <div class="special-price">
+              <span class="old-price">₪210</span>
+              <span class="new-price">₪159</span>
+            </div>
+          </div>
+          <div class="special-card">
+            <div class="special-badge">🎉 חדש!</div>
+            <h3>עסקית צהריים</h3>
+            <p>פיצה אישית + שתייה (12:00-16:00)</p>
+            <div class="special-price">
+              <span class="new-price">₪35</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div class="about-image">
+          <div class="about-img-wrapper" style="background: linear-gradient(135deg, #e74c3c33, #f39c1233), url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&q=80&w=800') center/cover"></div>
+        </div>
+        <div class="about-content">
+          <h2 class="section-title">הסיפור שלנו</h2>
+          <p>כבר 15 שנה שאנחנו מכינים את הפיצה הכי טובה בעיר. הכל התחיל ממסע לנאפולי, שם למדנו את סודות הפיצה האיטלקית המסורתית.</p>
+          <p>אנחנו מחויבים לחומרי גלם טריים ואיכותיים, בצק שנילוש ביד כל בוקר, ורטבים שמבושלים בבית. כל פיצה יוצאת מתנור האש שלנו ישירות אליכם.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-number">15</span>
+              <span class="stat-label">שנות ניסיון</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">50K+</span>
+              <span class="stat-label">פיצות בשנה</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">4.9</span>
+              <span class="stat-label">דירוג ממוצע</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+      <div class="container">
+        <h2 class="section-title">מה הלקוחות אומרים</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"הפיצה הכי טובה שאכלתי מחוץ לאיטליה. הבצק מושלם והתוספות תמיד טריות!"</p>
+            <span class="author">— רונית כ.</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"משלוח מהיר, פיצה חמה וטעימה. הילדים מבקשים רק מפה. ממליץ בחום!"</p>
+            <span class="author">— דני מ.</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"המבצע המשפחתי שווה כל שקל. שלוש פיצות ענקיות ומלא תוספות. אהבנו!"</p>
+            <span class="author">— מיכל א.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order / Contact Section -->
+    <section id="order" class="order-section">
+      <div class="container">
+        <h2 class="section-title">הזמן עכשיו</h2>
+        <p class="section-subtitle">התקשרו אלינו או מלאו את הטופס ונחזור אליכם תוך דקות</p>
+        <div class="order-grid">
+          <div class="order-phone">
+            <div class="phone-icon">📞</div>
+            <h3>הזמנה טלפונית</h3>
+            <a href="tel:03-1234567" class="phone-number">03-1234567</a>
+            <p>ראשון - חמישי: 11:00 - 23:00<br>שישי: 11:00 - 15:00<br>מוצאי שבת: 20:00 - 00:00</p>
+          </div>
+          <form class="order-form" id="orderForm">
+            <h3>השאירו פרטים</h3>
+            <div class="form-group">
+              <input type="text" placeholder="שם מלא" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" placeholder="טלפון" required>
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="כתובת למשלוח">
+            </div>
+            <div class="form-group">
+              <textarea placeholder="הערות מיוחדות (אלרגיות, בקשות מיוחדות...)" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">שלח הזמנה</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer id="contact" class="footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-info">
-            <div class="logo">COURS<span>IL</span></div>
-            <p>השער שלך לעולם הבינה המלאכותית. למידה מותאמת אישית וכלים מתקדמים.</p>
+            <div class="logo">פיצה <span>נאפולי</span> 🍕</div>
+            <p>פיצה איטלקית אמיתית מתנור אש, ישירות מהלב של נאפולי אל הצלחת שלכם.</p>
+          </div>
+          <div class="footer-hours">
+            <h4>שעות פתיחה</h4>
+            <p>ראשון - חמישי: 11:00 - 23:00</p>
+            <p>שישי: 11:00 - 15:00</p>
+            <p>מוצאי שבת: 20:00 - 00:00</p>
           </div>
           <div class="footer-contact">
-            <h4>פרטי התקשרות</h4>
-            <div class="contact-item">📧 <span>אימייל: contact@coursil.ai</span></div>
-            <div class="contact-item">📞 <span>טלפון: 050-1234567</span></div>
-            <div class="contact-item">📍 <span>מיקום: ישראל</span></div>
+            <h4>צור קשר</h4>
+            <div class="contact-item">📞 <span>03-1234567</span></div>
+            <div class="contact-item">📧 <span>info@pizza-napoli.co.il</span></div>
+            <div class="contact-item">📍 <span>רחוב הפיצה 12, תל אביב</span></div>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 COURSIL. כל הזכויות שמורות.</p>
+          <p>&copy; 2026 פיצה נאפולי. כל הזכויות שמורות.</p>
         </div>
       </div>
     </footer>
-
-    <!-- Auth Modals -->
-    <div id="authModal" class="modal">
-      <div class="modal-content">
-        <span class="close-modal">&times;</span>
-        <div id="authFormContainer"></div>
-      </div>
-    </div>
   </div>
-  <script src="src/script.js"></script>
+  <script type="module" src="src/script.js"></script>
 </body>
 
 </html>
